@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 AI PDF Assistant</h1>
+        <p>Chat with Gemini & Ask Questions from PDFs</p>
+    </div>
+
+    <div class="card">
+
+        <h2>📄 Upload PDF</h2>
+
+        <div class="upload-box">
+            <input type="file" id="pdfFile" accept=".pdf">
+            <button onclick="uploadPDF()">Upload</button>
+        </div>
+
+        <div id="uploadStatus"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>💬 Ask a Question</h2>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Ask anything from your uploaded PDF..."
+        >
+
+        <button onclick="askPDF()" id="askBtn">
+            Ask AI
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Conversation</h2>
+
+        <div id="chatBox"></div>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
