@@ -16,6 +16,7 @@
         <p>Chat with Gemini & Ask Questions from PDFs</p>
     </div>
 
+    <!-- Upload PDF -->
     <div class="card">
 
         <h2>📄 Upload PDF</h2>
@@ -29,6 +30,7 @@
 
     </div>
 
+    <!-- Ask PDF -->
     <div class="card">
 
         <h2>💬 Ask a Question</h2>
@@ -45,11 +47,53 @@
 
     </div>
 
+    <!-- PDF Conversation -->
     <div class="card">
 
         <h2>Conversation</h2>
 
         <div id="chatBox"></div>
+
+    </div>
+
+    <!-- ================= AI AGENT ================= -->
+
+    <div class="card">
+
+        <h2>🤖 AI Agent</h2>
+
+        <p>
+            Ask anything. The AI Agent automatically chooses the correct tool.
+        </p>
+
+        <ul>
+            <li>🧮 Calculator</li>
+            <li>📄 PDF (RAG)</li>
+            <li>🤖 Gemini Chat</li>
+        </ul>
+
+        <input
+            type="text"
+            id="agentQuestion"
+            placeholder="Examples:
+25+30
+Who is Elon Musk?
+According to uploaded PDF explain AI"
+        >
+
+        <button onclick="askAgent()">
+            Ask AI Agent
+        </button>
+
+    </div>
+
+    <!-- AI Agent Response -->
+
+    <div class="card">
+
+        <h2>AI Agent Response</h2>
+
+        <div id="agentChatBox"></div>
 
     </div>
 

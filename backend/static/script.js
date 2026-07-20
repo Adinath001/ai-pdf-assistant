@@ -116,3 +116,73 @@ document.getElementById("question").addEventListener("keypress", function (e) {
         askPDF();
     }
 });
+
+// ================= AI AGENT =================
+
+async function askAgent() {
+
+    const questionBox = document.getElementById("agentQuestion");
+    const question = questionBox.value.trim();
+
+    if (question === "") return;
+
+    const chatBox = document.getElementById("agentChatBox");
+
+    chatBox.innerHTML += `
+        <div class="user-message">
+            <strong>👤 You</strong><br>
+            ${question}
+        </div>
+    `;
+
+    chatBox.innerHTML += `
+        <div class="ai-message loading" id="agentLoading">
+            🤖 Thinking...
+        </div>
+    `;
+
+    try {
+
+        const response = await fetch("/agent", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: question
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("agentLoading").remove();
+
+        chatBox.innerHTML += `
+            <div class="ai-message">
+                <strong>${data.tool}</strong><br><br>
+                ${data.answer}
+            </div>
+        `;
+
+        questionBox.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    } catch (err) {
+
+        console.error(err);
+
+        const loading = document.getElementById("agentLoading");
+
+        if (loading) {
+            loading.innerHTML = "❌ Error while contacting AI Agent.";
+        }
+
+    }
+
+}
+
+document.getElementById("agentQuestion").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+        askAgent();
+    }
+});
